@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { setAuthCookies } from '@/lib/auth/cookies';
 
 /**
  * Credential login route.
@@ -68,27 +69,4 @@ export async function POST(request: NextRequest) {
   );
   setAuthCookies(res, accessToken, refreshToken);
   return res;
-}
-
-function setAuthCookies(
-  response: NextResponse,
-  accessToken: string,
-  refreshToken?: string,
-) {
-  response.cookies.set('lumentix_access_token', accessToken, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    path: '/',
-    maxAge: 60 * 60 * 24 * 7,
-  });
-  if (refreshToken) {
-    response.cookies.set('lumentix_refresh_token', refreshToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      path: '/',
-      maxAge: 60 * 60 * 24 * 30,
-    });
-  }
 }
